@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.1
+
+Bumps the bundled Social Home server from `2026.11.29` to
+[`2026.12.1`](https://github.com/social-home-io/socialhome/releases/tag/2026.12.1);
+HA integration stays at `2026.9.11`. A fix-heavy release: spaces fill
+right after you join and stop cleanly when you leave, mesh messages
+route around a downed relay, and calendar invites keep their answers.
+
 ## 2026.11.29
 
 Bumps the bundled Social Home server from `2026.11.23` to
