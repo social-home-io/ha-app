@@ -11,7 +11,8 @@
   "workspaceMount": "source=${localWorkspaceFolder},target=${containerWorkspaceFolder},type=bind,consistency=cached",
   "containerEnv": {
     "WORKSPACE_DIRECTORY": "${containerWorkspaceFolder}",
-    "SUPERVISOR_CHANNEL": "beta"
+    "SUPERVISOR_CHANNEL": "beta",
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
   },
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
@@ -45,6 +46,7 @@
     "type=volume,target=/var/lib/docker",
     "type=volume,target=/var/lib/containerd",
     "type=volume,target=/mnt/supervisor",
-    "type=tmpfs,target=/tmp"
+    "type=tmpfs,target=/tmp",
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
   ]
 }
