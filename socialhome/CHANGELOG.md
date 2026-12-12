@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.12
+
+Bumps the bundled Social Home server from `2026.12.1` to
+[`2026.12.12`](https://github.com/social-home-io/socialhome/releases/tag/2026.12.12);
+HA integration stays at `2026.9.11`. Security and sync fixes: protected
+accounts keep their DMs private, mesh relays stop stalling each other,
+and deleted space media is finally freed everywhere.
+
 ## 2026.12.1
 
 Bumps the bundled Social Home server from `2026.11.29` to
