@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.14
+
+Bumps the bundled Social Home server from `2026.12.12` to
+[`2026.12.13`](https://github.com/social-home-io/socialhome/releases/tag/2026.12.13);
+HA integration stays at `2026.9.11`. WebRTC data channels get faster and
+safer with refreshed aiolibdatachannel and nbjson libraries.
+
 ## 2026.12.12
 
 Bumps the bundled Social Home server from `2026.12.1` to
