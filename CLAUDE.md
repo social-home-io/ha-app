@@ -109,10 +109,11 @@ is nothing downstream that needs one.
 is a leftover manual-rebuild escape hatch for the stable image, not
 part of the normal flow — leave it alone.)
 
-The `new-release` skill (`.claude/skills/new-release/`) drives the
-whole flow: branch, version bump, changelog, PR, `addon-testing`,
-then merge-and-cleanup. It stops once the branch is tidied up after
-merge — there's no further "cut the tag" step to run.
+The `new-release` skill (`.claude/skills/new-release/`) covers
+branch, version bump, changelog, PR, and branch cleanup after the
+merge. There's no "cut the tag" step. A release doesn't need a local
+test run; the `app-testing` skill (`.claude/skills/app-testing/`) is
+there for when you want one.
 
 ## Testing
 

@@ -1,9 +1,9 @@
 ---
-name: addon-testing
+name: app-testing
 description: End-to-end test the socialhome / socialhome_early add-ons against a real Home Assistant Supervisor running inside this devcontainer — build, install, start, and tail logs, then hand off to the user for visual verification from outside the container.
 ---
 
-# addon-testing
+# app-testing
 
 Run the socialhome add-on end to end inside the devcontainer's
 Supervisor sandbox and stream its logs so you can confirm the build
@@ -16,6 +16,10 @@ After editing anything under `socialhome/` or `socialhome_early/`
 the install-integration oneshot, etc. The devcontainer ships
 `supervisor_run` for exactly this loop; this skill formalises the
 order of operations.
+
+Testing is optional and not part of `new-release`. To test a release
+PR, run `gh pr checkout <pr-number>` on a clean tree first, then follow
+the steps below. Never commit the temporary `image:` edit from step 3.
 
 ## Prerequisites
 
@@ -358,7 +362,7 @@ docker exec hassio_supervisor curl -sS \
 #    server's federation log within a second.
 curl -fsS -X POST \
   -H 'Content-Type: application/activity+json' \
-  -d '{"type":"Probe","from":"addon-testing-skill","at":"'$(date -u +%FT%TZ)'"}' \
+  -d '{"type":"Probe","from":"app-testing-skill","at":"'$(date -u +%FT%TZ)'"}' \
   http://localhost:7123/api/socialhome/inbox
 docker exec addon_local_socialhome \
   grep -aE 'federation.*(inbox|Probe)' /proc/1/fd/1 | tail -5
@@ -452,4 +456,4 @@ missing private image.
 Other state intentionally left in place: the symlinks under
 `/mnt/supervisor/addons/local/`, the installed addon, the running
 Supervisor — they're devcontainer scratch state, not repo files,
-so the next `addon-testing` run picks up where this one left off.
+so the next `app-testing` run picks up where this one left off.
